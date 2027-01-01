@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header class="navbar">
+      <h2>Resume<span>AI</span></h2>
+      <p>Intelligent Resume Screening</p>
+    </header>
+
+    <!-- Main Section -->
+    <main class="container">
+      <section class="hero">
+        <h1>Find Your Perfect Candidate</h1>
+        <p>AI-powered resume screening and candidate evaluation.</p>
+      </section>
+
+      <!-- Input Section -->
+      <section class="upload-section">
+        <div class="card">
+          <h3>Job Description</h3>
+          <textarea
+            id="jobDescription"
+            placeholder="Paste your job description here..."
+          ></textarea>
+        </div>
+
+        <div class="card">
+          <h3>Upload Resumes</h3>
+
+          <label for="resumeFiles" class="upload-area">
+            <span>📂</span>
+            <p>Click to upload resumes</p>
+            <small>PDF or DOCX · Maximum 5 MB each</small>
+          </label>
+
+          <input
+            type="file"
+            id="resumeFiles"
+            accept=".pdf,.docx"
+            multiple
+            hidden
+          />
+
+          <div id="fileList"></div>
+        </div>
+
+        <button id="analyzeBtn">Analyze Resumes</button>
+
+        <p id="statusMessage"></p>
+      </section>
+
+      <!-- Results Section -->
+      <section id="resultsSection" class="results-section">
+        <h2>Analysis Results</h2>
+
+        <div id="resultsContainer"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

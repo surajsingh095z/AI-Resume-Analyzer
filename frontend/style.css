@@ -1,0 +1,261 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #0b1020;
+  color: #f8fafc;
+  min-height: 100vh;
+}
+
+/* Navbar */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  border-bottom: 1px solid #1e293b;
+  background: #0f172a;
+}
+
+.navbar h2 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.navbar h2 span {
+  color: #818cf8;
+}
+
+.navbar p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* Main Container */
+
+.container {
+  width: 85%;
+  max-width: 1100px;
+  margin: 55px auto;
+}
+
+/* Hero */
+
+.hero {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, #a5b4fc, #c084fc);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+/* Upload Section */
+
+.upload-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.card {
+  background: #111b30;
+  border: 1px solid #25334d;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.card h3 {
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+
+/* Job Description */
+
+textarea {
+  width: 100%;
+  height: 220px;
+  resize: vertical;
+  background: #0b1222;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 15px;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #818cf8;
+}
+
+textarea::placeholder {
+  color: #64748b;
+}
+
+/* Upload Area */
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 220px;
+  border: 2px dashed #475569;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.upload-area:hover {
+  border-color: #818cf8;
+  background: #17213a;
+}
+
+.upload-area span {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.upload-area p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.upload-area small {
+  color: #94a3b8;
+  margin-top: 8px;
+}
+
+/* Selected Files */
+
+#fileList {
+  margin-top: 15px;
+  color: #a5b4fc;
+  font-size: 13px;
+}
+
+/* Analyze Button */
+
+#analyzeBtn {
+  grid-column: 1 / -1;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #6366f1, #9333ea);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#analyzeBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+}
+
+#analyzeBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Status */
+
+#statusMessage {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #a5b4fc;
+  font-size: 14px;
+}
+
+/* Results */
+
+.results-section {
+  margin-top: 55px;
+}
+
+.results-section h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 92%;
+    margin: 35px auto;
+  }
+
+  .upload-section {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .navbar {
+    padding: 20px 5%;
+  }
+}
+/* Result Cards */
+
+.result-card {
+  background: #111b30;
+  border: 1px solid #25334d;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.result-card h2,
+.result-card h3 {
+  margin-bottom: 15px;
+}
+
+.result-card p {
+  color: #94a3b8;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.result-card ul {
+  padding-left: 22px;
+  color: #cbd5e1;
+  line-height: 2;
+}
+
+.score {
+  font-size: 36px;
+  font-weight: 800;
+  color: #818cf8;
+  margin: 12px 0;
+}
+
+#resultsContainer {
+  margin-top: 25px;
+}
+
+#resultsContainer h2 {
+  margin: 25px 0 15px;
+}
