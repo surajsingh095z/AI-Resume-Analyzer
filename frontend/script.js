@@ -7,17 +7,30 @@ const resultsContainer = document.getElementById("resultsContainer");
 
 const API_URL = "http://127.0.0.1:8000/resume/upload";
 
-// Display selected filenames
+// All files picked so far
+let selectedFiles = [];
+
+// Add newly picked files and display the filenames
 resumeFiles.addEventListener("change", () => {
+  for (const file of resumeFiles.files) {
+    const exists = selectedFiles.some(
+      (f) =>
+        f.name === file.name &&
+        f.size === file.size &&
+        f.lastModified === file.lastModified,
+    );
+
+    if (!exists) selectedFiles.push(file);
+  }
+
+  // Lets the same file be picked again later
+  resumeFiles.value = "";
+
   fileList.innerHTML = "";
 
-  const files = Array.from(resumeFiles.files);
-
-  files.forEach((file) => {
+  selectedFiles.forEach((file) => {
     const p = document.createElement("p");
-
     p.textContent = `📄 ${file.name}`;
-
     fileList.appendChild(p);
   });
 });
@@ -44,13 +57,13 @@ function renderList(title, items) {
   }
 
   return `
-        <div class="result-card">
-            <h3>${escapeHTML(title)}</h3>
-            <ul>
-                ${items.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}
-            </ul>
-        </div>
-    `;
+    <div class="result-card">
+      <h3>${escapeHTML(title)}</h3>
+      <ul>
+        ${items.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}
+      </ul>
+    </div>
+  `;
 }
 
 // Display single candidate analysis
@@ -58,41 +71,37 @@ function renderAnalysis(candidate) {
   const analysis = candidate.analysis;
 
   return `
-        <div class="result-card">
+    <div class="result-card">
+      <h2>${escapeHTML(analysis.candidate_name || candidate.filename)}</h2>
+      <p>Resume: ${escapeHTML(candidate.filename)}</p>
 
-            <h2>${escapeHTML(analysis.candidate_name || candidate.filename)}</h2>
+      <h3>Match Score</h3>
+      <div class="score">
+        ${analysis.match_score != null ? `${analysis.match_score}%` : "N/A"}
+      </div>
 
-            <p>Resume: ${escapeHTML(candidate.filename)}</p>
+      ${
+        analysis.match_summary
+          ? `<p>${escapeHTML(analysis.match_summary)}</p>`
+          : ""
+      }
 
-            <h3>Match Score</h3>
-
-            <div class="score">
-                ${analysis.match_score ?? "N/A"}%
-            </div>
-
-            ${
-              analysis.match_summary
-                ? `<p>${escapeHTML(analysis.match_summary)}</p>`
-                : ""
-            }
-
-            ${renderList("Extracted Skills", analysis.skills)}
-            ${renderList("Matched Skills", analysis.matched_skills)}
-            ${renderList("Missing Skills", analysis.missing_skills)}
-            ${renderList("Strengths", analysis.strengths)}
-            ${renderList("Weaknesses", analysis.weaknesses)}
-            ${renderList("Recommendations", analysis.recommendations)}
-
-        </div>
-    `;
+      ${renderList("Extracted Skills", analysis.skills)}
+      ${renderList("Matched Skills", analysis.matched_skills)}
+      ${renderList("Missing Skills", analysis.missing_skills)}
+      ${renderList("Strengths", analysis.strengths)}
+      ${renderList("Weaknesses", analysis.weaknesses)}
+      ${renderList("Recommendations", analysis.recommendations)}
+    </div>
+  `;
 }
 
 // Display single resume response
 function renderSingleResult(data) {
   resultsContainer.innerHTML = `
-        <h2>Resume Analysis</h2>
-        ${renderAnalysis(data)}
-    `;
+    <h2>Resume Analysis</h2>
+    ${renderAnalysis(data)}
+  `;
 }
 
 // Display bulk resume response
@@ -102,30 +111,24 @@ function renderBulkResult(data) {
   const failed = data.failed_resumes || [];
 
   let html = `
+    <div class="result-card">
+      <h2>Bulk Screening Summary</h2>
+      <p>Total Resumes: ${data.total_resumes}</p>
+      <p>Analyzed: ${data.analyzed_count}</p>
+      <p>Shortlisted: ${data.shortlisted_count}</p>
+      <p>Failed: ${failed.length}</p>
+    </div>
 
-        <div class="result-card">
-            <h2>Bulk Screening Summary</h2>
-
-            <p>Total Resumes: ${data.total_resumes}</p>
-            <p>Analyzed: ${data.analyzed_count}</p>
-            <p>Shortlisted: ${data.shortlisted_count}</p>
-            <p>Failed: ${failed.length}</p>
-        </div>
-
-        <h2>Shortlisted Candidates</h2>
-
-    `;
+    <h2>Shortlisted Candidates</h2>
+  `;
 
   shortlisted.forEach((candidate) => {
     html += `
-            <div class="result-card">
-
-                <h3>Rank #${candidate.rank}</h3>
-
-                ${renderAnalysis(candidate)}
-
-            </div>
-        `;
+      <div class="result-card">
+        <h3>Rank #${candidate.rank}</h3>
+        ${renderAnalysis(candidate)}
+      </div>
+    `;
   });
 
   html += `<h2>Other Candidates</h2>`;
@@ -136,23 +139,18 @@ function renderBulkResult(data) {
 
   if (failed.length > 0) {
     html += `
-            <div class="result-card">
-                <h2>Failed Resumes</h2>
-
-                <ul>
-                    ${failed
-                      .map(
-                        (item) => `
-                        <li>
-                            ${escapeHTML(item.filename)} -
-                            ${escapeHTML(item.reason)}
-                        </li>
-                    `,
-                      )
-                      .join("")}
-                </ul>
-            </div>
-        `;
+      <div class="result-card">
+        <h2>Failed Resumes</h2>
+        <ul>
+          ${failed
+            .map(
+              (item) =>
+                `<li>${escapeHTML(item.filename)} - ${escapeHTML(item.reason)}</li>`,
+            )
+            .join("")}
+        </ul>
+      </div>
+    `;
   }
 
   resultsContainer.innerHTML = html;
@@ -161,7 +159,7 @@ function renderBulkResult(data) {
 // Analyze resumes
 analyzeBtn.addEventListener("click", async () => {
   const jd = jobDescription.value.trim();
-  const files = Array.from(resumeFiles.files);
+  const files = [...selectedFiles];
 
   if (!jd) {
     statusMessage.textContent = "Please enter a job description.";
@@ -174,18 +172,12 @@ analyzeBtn.addEventListener("click", async () => {
   }
 
   const formData = new FormData();
-
   formData.append("job_description", jd);
-
-  files.forEach((file) => {
-    formData.append("files", file);
-  });
+  files.forEach((file) => formData.append("files", file));
 
   try {
     analyzeBtn.disabled = true;
-
     statusMessage.textContent = "Analyzing resumes... Please wait.";
-
     resultsContainer.innerHTML = "";
 
     const response = await fetch(API_URL, {
