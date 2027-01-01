@@ -99,8 +99,6 @@ API documentation:
 
 ### 7. Run the frontend
 
-### 7. Run the frontend
-
 Open a terminal in the project root and run:
 
 ```bash
